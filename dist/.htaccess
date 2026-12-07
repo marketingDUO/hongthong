@@ -1,0 +1,10 @@
+DirectoryIndex index.html
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.hongthong\.de$ [NC]
+RewriteRule ^ https://hongthong.de%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTP_HOST} ^hongthong\.de$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+RewriteRule ^ https://hongthong.de%{REQUEST_URI} [R=301,L]
+</IfModule>
