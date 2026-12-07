@@ -32,6 +32,7 @@ jobs:
           test -f dist/datenschutz.html
           test -f dist/ueber-uns.html
           node --check dist/script.js
+          python3 scripts/check-assets.py
       - name: SFTP-Werkzeug installieren
         run: |
           sudo apt-get update -qq
